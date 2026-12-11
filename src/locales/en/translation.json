@@ -62,6 +62,7 @@
   "bleaching": "bleaching",
   "bleaching_severity": "Bleaching Severity",
   "bleaching_severity_type": "Bleaching Severity ({{type}})",
+  "bleaching_severity_information": "Bleaching severity information",
   "bleaching_status": {
     "normal": "Normal",
     "pale": "Pale",
