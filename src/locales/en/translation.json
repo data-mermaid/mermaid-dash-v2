@@ -91,6 +91,7 @@
   "bleaching_info": {
     "pit": "Each colour in the bar is the share of this survey's coral points in that bleaching status, for the coral type chosen above. Points from every sample unit assessed for bleaching are counted together. Total coral is hard and soft coral added together.",
     "lit": "Each colour in the bar is the share of this survey's coral length in that bleaching status, for the coral type chosen above. Intercept lengths from every sample unit assessed for bleaching are added together. Total coral is hard and soft coral added together.",
+    "bleaching_survey": "Each colour in the bar is the share of this survey's colonies in that bleaching category. Colonies recorded at the same depth and quadrat size are added together; different depths or quadrat sizes are averaged.",
     "partly_assessed": "Bleaching was assessed on {{assessed}} of this survey's {{total}} sample units."
   },
   "percent_of_coral_points": "% of coral points",
@@ -101,8 +102,11 @@
   "cm_count_other": "{{count, number}} cm",
   "method_label": {
     "pit": "PIT",
-    "lit": "LIT"
+    "lit": "LIT",
+    "bleaching_survey": "Bleaching survey"
   },
+  "colony_count_one": "{{count, number}} colony",
+  "colony_count_other": "{{count, number}} colonies",
   "habitat_complexity": "Habitat Complexity",
   "trophic_group": "Trophic Group",
   "benthic_cover_percentage": "Benthic Cover (%)",

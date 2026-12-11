@@ -5,6 +5,7 @@ import { ChartSubtitle, ChartWrapper, HorizontalLine, TitlesWrapper } from './Ch
 import { MetricCardH3 } from '../MetricsPane.styles'
 import plotlyChartTheme from '../../../styles/plotlyChartTheme'
 import { PrivateChartView } from './PrivateChartView'
+import { BleachingInfoTooltip } from './BleachingInfoTooltip'
 import { useTranslation } from 'react-i18next'
 
 const chartTheme = plotlyChartTheme
@@ -34,7 +35,9 @@ export const SampleEventBleachingSeverityPlot = ({ coloniesBleachedData }) => {
     countTotalAvg,
   ].every((value) => value !== null && value !== undefined)
 
-  const totalSampleUnits = isBleachingSeverityDataAvailable ? countTotalAvg * sampleUnitCount : 0
+  const totalColonies = isBleachingSeverityDataAvailable
+    ? Math.round(countTotalAvg * sampleUnitCount)
+    : 0
 
   const plotlyDataConfiguration = [
     {
@@ -121,9 +124,14 @@ export const SampleEventBleachingSeverityPlot = ({ coloniesBleachedData }) => {
   return (
     <ChartWrapper>
       <TitlesWrapper>
-        <MetricCardH3>{t('bleaching_severity')}</MetricCardH3>
+        <div style={{ display: 'flex', alignItems: 'center' }}>
+          <MetricCardH3>
+            {t('bleaching_severity_type', { type: t('method_label.bleaching_survey') })}
+          </MetricCardH3>
+          <BleachingInfoTooltip text={t('bleaching_info.bleaching_survey')} />
+        </div>
         {isBleachingSeverityDataAvailable && (
-          <ChartSubtitle>{`${t('sample_unit_other', { count: totalSampleUnits })}`}</ChartSubtitle>
+          <ChartSubtitle>{t('colony_count', { count: totalColonies })}</ChartSubtitle>
         )}
       </TitlesWrapper>
       <HorizontalLine />
