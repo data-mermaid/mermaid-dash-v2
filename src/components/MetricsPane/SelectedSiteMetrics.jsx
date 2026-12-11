@@ -71,6 +71,8 @@ import {
 import { SampleEventFishBiomassPlot } from './charts/SampleEventFishBiomassPlot'
 import { SampleEventBleachingPlot } from './charts/SampleEventBleachingPlot'
 import { SampleEventBenthicPlot } from './charts/SampleEventBenthicPlot'
+import { SampleEventBenthicBleachingSeverityPlot } from './charts/SampleEventBenthicBleachingSeverityPlot'
+import { isBleachingOn } from './charts/bleachingHelpers'
 import { SampleEventBleachingSeverityPlot } from './charts/SampleEventBleachingSeverityPlot'
 import { SampleEventHabitatComplexityPlot } from './charts/SampleEventHabitatComplexityPlot'
 import { SampleEventMacroinvertebratePlot } from './charts/SampleEventMacroinvertebratePlot'
@@ -409,9 +411,27 @@ export const SelectedSiteMetrics = ({
                   <SampleEventBenthicPlot benthicType="pit" benthicData={protocols?.benthicpit} />
                 </SelectedSiteChartWrapper>
               )}
+              {isBleachingOn(protocols?.benthicpit) && (
+                <SelectedSiteChartWrapper>
+                  <SampleEventBenthicBleachingSeverityPlot
+                    key={sampleEventId}
+                    benthicType="pit"
+                    benthicData={protocols?.benthicpit}
+                  />
+                </SelectedSiteChartWrapper>
+              )}
               {protocols?.benthiclit && (
                 <SelectedSiteChartWrapper>
                   <SampleEventBenthicPlot benthicType="lit" benthicData={protocols?.benthiclit} />
+                </SelectedSiteChartWrapper>
+              )}
+              {isBleachingOn(protocols?.benthiclit) && (
+                <SelectedSiteChartWrapper>
+                  <SampleEventBenthicBleachingSeverityPlot
+                    key={sampleEventId}
+                    benthicType="lit"
+                    benthicData={protocols?.benthiclit}
+                  />
                 </SelectedSiteChartWrapper>
               )}
               {protocols?.benthicpqt && (
