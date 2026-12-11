@@ -50,14 +50,15 @@ export const FlowTitles = styled(TitlesWrapper)`
   position: relative;
 `
 
-// Lifts the camera (Plotly's modebar) back into the card header
 export const PlotBox = styled.div`
   position: relative;
   height: ${plotlyChartTheme.layout.height}px;
   margin-top: -${plotlyChartTheme.layout.margin.t}px;
 
+  /* FlowHeader (z-index 1) covers the lifted modebar; z-index 2 keeps its buttons clickable */
   .modebar-container {
     top: calc(-1 * var(--modebar-lift, 0px)) !important;
+    z-index: 2;
   }
 `
 
