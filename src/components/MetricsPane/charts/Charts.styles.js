@@ -33,3 +33,38 @@ export const HorizontalLine = styled.div`
   width: 100%;
   z-index: 1;
 `
+
+export const FlowChartWrapper = styled(ChartWrapper)`
+  height: auto;
+`
+
+export const FlowHeader = styled.div`
+  position: relative;
+  z-index: 1;
+  box-sizing: content-box;
+  min-height: ${plotlyChartTheme.layout.margin.t}px;
+  padding-bottom: ${({ $clearance }) => $clearance}px;
+`
+
+export const FlowTitles = styled(TitlesWrapper)`
+  position: relative;
+`
+
+// Lifts the camera (Plotly's modebar) back into the card header
+export const PlotBox = styled.div`
+  position: relative;
+  height: ${plotlyChartTheme.layout.height}px;
+  margin-top: -${plotlyChartTheme.layout.margin.t}px;
+
+  .modebar-container {
+    top: calc(-1 * var(--modebar-lift, 0px)) !important;
+  }
+`
+
+export const HeaderControlsRow = styled.div`
+  margin-top: ${theme.spacing.small};
+`
+
+export const CoralTypeSelectWrapper = styled.div`
+  width: 14rem;
+`

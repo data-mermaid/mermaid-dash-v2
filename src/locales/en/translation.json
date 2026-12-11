@@ -74,6 +74,7 @@
     "hard": "Hard coral",
     "soft": "Soft coral"
   },
+  "coral_type_label": "Coral type",
   "no_coral": {
     "site": {
       "all": "No coral with a bleaching status recorded in this survey.",
