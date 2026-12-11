@@ -105,6 +105,8 @@
     "lit": "LIT",
     "bleaching_survey": "Bleaching survey"
   },
+  "from_surveys_one": "From {{count, number}} survey:",
+  "from_surveys_other": "From {{count, number}} surveys:",
   "colony_count_one": "{{count, number}} colony",
   "colony_count_other": "{{count, number}} colonies",
   "quadrat_count_one": "{{count, number}} quadrat",
