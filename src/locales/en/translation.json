@@ -107,6 +107,8 @@
   },
   "colony_count_one": "{{count, number}} colony",
   "colony_count_other": "{{count, number}} colonies",
+  "quadrat_count_one": "{{count, number}} quadrat",
+  "quadrat_count_other": "{{count, number}} quadrats",
   "habitat_complexity": "Habitat Complexity",
   "trophic_group": "Trophic Group",
   "benthic_cover_percentage": "Benthic Cover (%)",
