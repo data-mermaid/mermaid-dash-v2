@@ -119,6 +119,8 @@
   "survey_count_other": "{{count, number}} Surveys",
   "average_percent_of_coral": "Average % of coral",
   "bleaching_severity_axis": "Bleaching severity",
+  "bleaching_severity_legend": "Bleaching severity:",
+  "year": "Year",
   "colony_count_one": "{{count, number}} colony",
   "colony_count_other": "{{count, number}} colonies",
   "quadrat_count_one": "{{count, number}} quadrat",

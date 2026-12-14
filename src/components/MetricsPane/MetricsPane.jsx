@@ -321,7 +321,12 @@ const MetricsPane = ({
                     onCoralTypeChange={setBleachingCoralType}
                   />
                 }
-                timeSeriesPanelContent={<TimeSeriesBleaching />}
+                timeSeriesPanelContent={
+                  <TimeSeriesBleaching
+                    coralType={bleachingCoralType}
+                    onCoralTypeChange={setBleachingCoralType}
+                  />
+                }
               />
             )}
             {habitatComplexityFilterToggleOn && (
