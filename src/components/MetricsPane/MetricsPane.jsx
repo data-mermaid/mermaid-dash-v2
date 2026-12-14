@@ -45,6 +45,7 @@ import { AggregateBleaching } from './charts/AggregateBleaching'
 import { AggregateHabitatComplexity } from './charts/AggregateHabitatComplexity'
 import { TimeSeriesHabitatComplexity } from './charts/TimeSeriesHabitatComplexity'
 import { TimeSeriesBleaching } from './charts/TimeSeriesBleaching'
+import { HARD_CORAL } from '../../helperFunctions/bleachingHelpers'
 import { AggregateMacroinvertebrate } from './charts/AggregateMacroinvertebrate'
 import { TimeSeriesMacroinvertebrate } from './charts/TimeSeriesMacroinvertebrate'
 import { pluralizeWord } from '../../helperFunctions/pluralize'
@@ -82,6 +83,7 @@ const MetricsPane = ({
     omittedMethodDataSharingFilters,
   } = useContext(FilterProjectsContext)
   const [selectedSampleEvent, setSelectedSampleEvent] = useState(null)
+  const [bleachingCoralType, setBleachingCoralType] = useState(HARD_CORAL)
   const noDataYearRangeText = t('no_data_year_range')
   const isMapView = view === MAP_VIEW
   const displayedProjectCount = displayedProjects?.length || 0
@@ -313,7 +315,12 @@ const MetricsPane = ({
             {bleachingFilterToggleOn && (
               <MetricsPaneChartTabs
                 id="bleaching"
-                aggregatePanelContent={<AggregateBleaching />}
+                aggregatePanelContent={
+                  <AggregateBleaching
+                    coralType={bleachingCoralType}
+                    onCoralTypeChange={setBleachingCoralType}
+                  />
+                }
                 timeSeriesPanelContent={<TimeSeriesBleaching />}
               />
             )}

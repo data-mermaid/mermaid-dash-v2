@@ -209,3 +209,12 @@ export const buildHoverSources = (t, entries) => {
 
   return `${t('from_surveys', { count: entries.length })}<br>${amounts.join(',<br>')}`
 }
+
+export const showsBleachingPrivateView = (filteredSurveys, omittedMethodDataSharingFilters) =>
+  !omittedMethodDataSharingFilters.includes('cb_3') &&
+  omittedMethodDataSharingFilters.includes('cb_2') &&
+  omittedMethodDataSharingFilters.includes('cb_1') &&
+  !hasAnyBleachingData(filteredSurveys, [...omittedMethodDataSharingFilters, 'cb_all'])
+
+// Summary bars: at most one decimal, a trailing zero dropped (D13)
+export const SUMMARY_PERCENT_FORMAT = '~.1f'
