@@ -41,11 +41,15 @@ import { AggregateHardCoralCover } from './charts/AggregateHardCoralCover'
 import { TimeSeriesBenthicCover } from './charts/TimeSeriesBenthicCover'
 import { AggregateFishBiomass } from './charts/AggregateFishBiomas'
 import { TimeSeriesFishBiomass } from './charts/TimeSeriesFishBiomass'
-import { AggregateBleaching } from './charts/AggregateBleaching'
 import { AggregateHabitatComplexity } from './charts/AggregateHabitatComplexity'
 import { TimeSeriesHabitatComplexity } from './charts/TimeSeriesHabitatComplexity'
+import { AggregateBleaching } from './charts/AggregateBleaching'
 import { TimeSeriesBleaching } from './charts/TimeSeriesBleaching'
-import { HARD_CORAL } from '../../helperFunctions/bleachingHelpers'
+import {
+  HARD_CORAL,
+  hasAnyBleachingData,
+  showsBleachingPrivateView,
+} from '../../helperFunctions/bleachingHelpers'
 import { AggregateMacroinvertebrate } from './charts/AggregateMacroinvertebrate'
 import { TimeSeriesMacroinvertebrate } from './charts/TimeSeriesMacroinvertebrate'
 import { pluralizeWord } from '../../helperFunctions/pluralize'
@@ -81,6 +85,7 @@ const MetricsPane = ({
     selectedProject,
     setSelectedProject,
     omittedMethodDataSharingFilters,
+    filteredSurveys,
   } = useContext(FilterProjectsContext)
   const [selectedSampleEvent, setSelectedSampleEvent] = useState(null)
   const [bleachingCoralType, setBleachingCoralType] = useState(HARD_CORAL)
@@ -232,7 +237,9 @@ const MetricsPane = ({
   const benthicsFilterToggleOn = ['bl_all', 'bp_all', 'qbp_all'].some(
     (filterLabel) => !omittedMethodDataSharingFilters.includes(filterLabel),
   )
-  const bleachingFilterToggleOn = !omittedMethodDataSharingFilters.includes('cb_all')
+  const showBleachingCard =
+    hasAnyBleachingData(filteredSurveys, omittedMethodDataSharingFilters) ||
+    showsBleachingPrivateView(filteredSurveys, omittedMethodDataSharingFilters)
   const habitatComplexityFilterToggleOn = !omittedMethodDataSharingFilters.includes('hc_all')
   const macroinvertebrateFilterToggleOn = !omittedMethodDataSharingFilters.includes('mi_all')
 
@@ -312,7 +319,7 @@ const MetricsPane = ({
                 timeSeriesPanelContent={<TimeSeriesFishBiomass />}
               />
             )}
-            {bleachingFilterToggleOn && (
+            {showBleachingCard && (
               <MetricsPaneChartTabs
                 id="bleaching"
                 aggregatePanelContent={
