@@ -105,6 +105,22 @@
     "lit": "LIT",
     "bleaching_survey": "Bleaching survey"
   },
+  "from_surveys_one": "From {{count, number}} survey:",
+  "from_surveys_other": "From {{count, number}} surveys:",
+  "bleaching_summary_info": {
+    "paragraph_1": "This chart shows how bleached the coral was across the surveys in view, using five bleaching statuses based on NOAA's bleaching monitoring guidance: Normal, Pale, Partially bleached, Fully bleached and Recently dead (bleaching). Total coral in the dropdown is hard and soft coral added together.",
+    "paragraph_2": "It combines bleaching recorded on Benthic PIT, Benthic LIT and Bleaching surveys. Each method gives its own percentages for a survey. When a survey used more than one method, the methods are averaged, each counting equally, and then the surveys in view are averaged.",
+    "reference_noaa": "NOAA and U.S. Coral Reef Task Force bleaching guidance",
+    "reference_mcclanahan": "McClanahan et al. 2004"
+  },
+  "references": "References:",
+  "close": "Close",
+  "survey_count_one": "{{count, number}} Survey",
+  "survey_count_other": "{{count, number}} Surveys",
+  "average_percent_of_coral": "Average % of coral",
+  "bleaching_severity_axis": "Bleaching severity",
+  "bleaching_severity_legend": "Bleaching severity:",
+  "year": "Year",
   "colony_count_one": "{{count, number}} colony",
   "colony_count_other": "{{count, number}} colonies",
   "quadrat_count_one": "{{count, number}} quadrat",
