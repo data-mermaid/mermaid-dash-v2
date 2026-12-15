@@ -45,6 +45,7 @@ export const isBleachingOn = (benthicData) => (benthicData?.bleaching_sample_uni
 const STATUS_KEYS = BLEACHING_STATUSES.map(({ key }) => key)
 const sum = (values) => values.reduce((total, value) => total + value, 0)
 
+// Weighting by amount gives the same shares as counting every point, cm or colony once
 const combineCoralTypeFigures = (coralTypeFigures) => {
   const amount = sum(coralTypeFigures.map((figures) => figures.amount))
 
