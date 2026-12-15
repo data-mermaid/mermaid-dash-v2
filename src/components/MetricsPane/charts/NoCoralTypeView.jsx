@@ -2,7 +2,7 @@ import PropTypes from 'prop-types'
 import { useTranslation } from 'react-i18next'
 
 import { NoChartWrapper } from './Charts.styles'
-import { CORAL_TYPES, getNoCoralMessageKey } from './bleachingHelpers'
+import { CORAL_TYPES, getNoCoralMessageKey } from '../../../helperFunctions/bleachingHelpers'
 
 export const NoCoralTypeView = ({ coralType, scope = 'site' }) => {
   const { t } = useTranslation()

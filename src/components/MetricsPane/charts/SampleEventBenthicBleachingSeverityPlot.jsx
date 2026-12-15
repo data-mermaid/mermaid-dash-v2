@@ -15,7 +15,7 @@ import {
   HARD_CORAL,
   buildBenthicSiteInfoText,
   getBenthicSiteFigures,
-} from './bleachingHelpers'
+} from '../../../helperFunctions/bleachingHelpers'
 
 const chartTheme = plotlyChartTheme
 

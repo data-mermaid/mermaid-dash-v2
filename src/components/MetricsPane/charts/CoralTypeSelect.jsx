@@ -10,7 +10,7 @@ import {
   MermaidSelect,
 } from '../../generic/MermaidMui'
 import theme from '../../../styles/theme'
-import { CORAL_TYPES } from './bleachingHelpers'
+import { CORAL_TYPES } from '../../../helperFunctions/bleachingHelpers'
 
 const smallSelect = {
   '&.MuiInputBase-root': { minHeight: '2.8rem', fontSize: theme.typography.smallFontSize },

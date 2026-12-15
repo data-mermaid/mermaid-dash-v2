@@ -1,4 +1,4 @@
-import plotlyChartTheme from '../../../styles/plotlyChartTheme'
+import plotlyChartTheme from '../styles/plotlyChartTheme'
 
 const statusColors = plotlyChartTheme.chartCategoryType.bleachingStatusColorMap
 
