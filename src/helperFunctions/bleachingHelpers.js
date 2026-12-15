@@ -88,6 +88,8 @@ export const buildBenthicSiteInfoText = (t, benthicData, benthicType) => {
 
 const mean = (values) => sum(values) / values.length
 
+// Matches the statuses PIT and LIT report. Each key is a class's upper bound (20 is 0-20 %
+// bleached). Following NOAA's bleaching monitoring guidance, 0-80 % counts as partially bleached
 const foldBleachingSurveyShares = (percentages) => ({
   normal: percentages.normal ?? 0,
   pale: percentages.pale ?? 0,
@@ -97,6 +99,8 @@ const foldBleachingSurveyShares = (percentages) => ({
   recent_bleaching_mortality: percentages.dead ?? 0,
 })
 
+// The API pools these fields across the survey's sample units, so the shares are of the whole
+// colony count and can be weighted by it
 const getBleachingSurveyTypeFigures = (colonies, coralType) => {
   const amount = colonies?.[`bleaching_${coralType}_coral_colonies`] ?? 0
   const percentages = colonies?.[`percent_bleached_${coralType}_coral`]
@@ -156,6 +160,22 @@ export const hasAnyBleachingData = (filteredSurveys, omittedMethodDataSharingFil
   )
 }
 
+// Bleaching Severity summary
+//
+// A survey can record bleaching with up to three methods: PIT (points), LIT (cm) and the Bleaching
+// survey (colonies). For hard and soft coral, each method gives an amount and the percentage of
+// that amount in each bleaching status (its shares).
+//
+// 1. For Total coral, combineCoralTypeFigures combines hard and soft within each method, weighted
+//    by amount. 60 hard colonies at 50 % normal and 15 soft at 80 % normal give
+//    (60 * 50 + 15 * 80) / 75 = 56 % normal, as if all 75 colonies were counted together.
+// 2. getSurveyEntries averages the methods in each survey with equal weight, since points, cm and
+//    colonies can't be compared. It keeps the amounts only for the hover text.
+// 3. averageSurveyShares averages the surveys with equal weight, once for the Aggregate chart and
+//    once per year for the Time Series.
+//
+// Methods with no bleaching data for the chosen coral type are skipped, and so are surveys where
+// every method is skipped.
 export const getSurveyEntries = (filteredSurveys, omittedMethodDataSharingFilters, coralType) => {
   const methods = getMethodsOn(omittedMethodDataSharingFilters)
 
