@@ -190,7 +190,7 @@ export const getSurveyEntries = (filteredSurveys, omittedMethodDataSharingFilter
 
     return [
       {
-        year: new Date(sample_date).getFullYear(),
+        year: Number(sample_date.slice(0, 4)),
         shares: Object.fromEntries(
           STATUS_KEYS.map((key) => [
             key,
