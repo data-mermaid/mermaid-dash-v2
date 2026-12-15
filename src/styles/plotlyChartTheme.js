@@ -55,6 +55,13 @@ const plotlyChartTheme = {
       '80-100%': '#eff7ff',
       Dead: '#b4b4b4',
     },
+    bleachingStatusColorMap: {
+      normal: '#3c6e9a',
+      pale: '#6288ad',
+      partially_bleached: '#a8bed5',
+      fully_bleached: '#eff7ff',
+      recent_bleaching_mortality: '#b4b4b4',
+    },
     fishTropicGroupColorMap: {
       omnivore: '#80cdc1',
       piscivore: '#377eb8',
