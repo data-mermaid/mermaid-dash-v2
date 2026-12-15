@@ -26,7 +26,7 @@ export const SampleEventBleachingPlot = ({ bleachingData }) => {
     (value) => value !== null && value !== undefined,
   )
 
-  const totalSampleUnits = isBleachingDataAvailable ? quadratCount * sampleUnitCount : 0
+  const totalQuadrats = isBleachingDataAvailable ? Math.round(quadratCount * sampleUnitCount) : 0
   const otherBleachingPercentage = isBleachingDataAvailable
     ? parseFloat((100 - percentHard - percentSoft - percentAlgae).toFixed(1))
     : undefined
@@ -79,7 +79,7 @@ export const SampleEventBleachingPlot = ({ bleachingData }) => {
       <TitlesWrapper>
         <MetricCardH3>{t('benthic_percent_cover_type', { type: t('bleaching') })}</MetricCardH3>
         {isBleachingDataAvailable && (
-          <ChartSubtitle>{`${t('sample_unit_other', { count: totalSampleUnits })}`}</ChartSubtitle>
+          <ChartSubtitle>{t('quadrat_count', { count: totalQuadrats })}</ChartSubtitle>
         )}
       </TitlesWrapper>
       <HorizontalLine />

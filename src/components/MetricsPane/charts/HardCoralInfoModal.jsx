@@ -1,22 +1,9 @@
 import PropTypes from 'prop-types'
-import styled, { css } from 'styled-components'
-import { mediaQueryHeightMax680, mediaQueryWidthMax1280 } from '../../../styles/mediaQueries'
 import { Modal, RightFooter, ButtonSecondary } from '../../generic'
-
-const ModalBody = styled.div`
-  height: 500px;
-
-  ${mediaQueryWidthMax1280(css`
-    height: 400px;
-  `)};
-  ${mediaQueryHeightMax680(css`
-    height: 300px;
-  `)}
-`
 
 const HardCoralInfoModal = ({ isModalOpen, handleCloseModal }) => {
   const mainContent = (
-    <ModalBody>
+    <>
       <p>
         Live coral cover maintains coral reef growth through carbonate production. Studies have
         shown that a minimum of &gt;10% hard coral cover is required for net-positive carbonate
@@ -69,7 +56,7 @@ const HardCoralInfoModal = ({ isModalOpen, handleCloseModal }) => {
         Perry et al. &quot;Loss of coral reef growth capacity to track future increases in sea
         level&quot;. Nature, 2018.
       </p>
-    </ModalBody>
+    </>
   )
 
   const footerContent = (

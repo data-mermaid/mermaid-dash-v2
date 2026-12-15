@@ -61,6 +61,70 @@
   "benthic_percent_cover_type": "Benthic % Cover ({{type}})",
   "bleaching": "bleaching",
   "bleaching_severity": "Bleaching Severity",
+  "bleaching_severity_type": "Bleaching Severity ({{type}})",
+  "bleaching_severity_information": "Bleaching severity information",
+  "bleaching_status": {
+    "normal": "Normal",
+    "pale": "Pale",
+    "partially_bleached": "Partially bleached",
+    "fully_bleached": "Fully bleached",
+    "recent_bleaching_mortality": "Recently dead (bleaching)"
+  },
+  "coral_type": {
+    "all": "Total coral",
+    "hard": "Hard coral",
+    "soft": "Soft coral"
+  },
+  "coral_type_label": "Coral type",
+  "no_coral": {
+    "site": {
+      "all": "No coral with a bleaching status recorded in this survey.",
+      "hard": "No hard coral recorded in this survey. Pick Soft coral or Total coral.",
+      "soft": "No soft coral recorded in this survey. Pick Hard coral or Total coral."
+    },
+    "summary": {
+      "all": "No coral with a bleaching status recorded in the surveys in view.",
+      "hard": "No hard coral recorded in the surveys in view. Pick Soft coral or Total coral.",
+      "soft": "No soft coral recorded in the surveys in view. Pick Hard coral or Total coral."
+    }
+  },
+  "bleaching_info": {
+    "pit": "Each colour in the bar is the share of this survey's coral points in that bleaching status, for the coral type chosen above. Points from every sample unit assessed for bleaching are counted together. Total coral is hard and soft coral added together.",
+    "lit": "Each colour in the bar is the share of this survey's coral length in that bleaching status, for the coral type chosen above. Intercept lengths from every sample unit assessed for bleaching are added together. Total coral is hard and soft coral added together.",
+    "bleaching_survey": "Each colour in the bar is the share of this survey's colonies in that bleaching category. Colonies recorded at the same depth and quadrat size are added together; different depths or quadrat sizes are averaged.",
+    "partly_assessed": "Bleaching was assessed on {{assessed}} of this survey's {{total}} sample units."
+  },
+  "percent_of_coral_points": "% of coral points",
+  "percent_of_coral_length": "% of coral length",
+  "point_count_one": "{{count, number}} point",
+  "point_count_other": "{{count, number}} points",
+  "cm_count_one": "{{count, number}} cm",
+  "cm_count_other": "{{count, number}} cm",
+  "method_label": {
+    "pit": "PIT",
+    "lit": "LIT",
+    "bleaching_survey": "Bleaching survey"
+  },
+  "from_surveys_one": "From {{count, number}} survey:",
+  "from_surveys_other": "From {{count, number}} surveys:",
+  "bleaching_summary_info": {
+    "paragraph_1": "This chart shows how bleached the coral was across the surveys in view, using five bleaching statuses based on NOAA's bleaching monitoring guidance: Normal, Pale, Partially bleached, Fully bleached and Recently dead (bleaching). Total coral in the dropdown is hard and soft coral added together.",
+    "paragraph_2": "It combines bleaching recorded on Benthic PIT, Benthic LIT and Bleaching surveys. Each method gives its own percentages for a survey. When a survey used more than one method, the methods are averaged, each counting equally, and then the surveys in view are averaged.",
+    "reference_noaa": "NOAA and U.S. Coral Reef Task Force bleaching guidance",
+    "reference_mcclanahan": "McClanahan et al. 2004"
+  },
+  "references": "References:",
+  "close": "Close",
+  "survey_count_one": "{{count, number}} Survey",
+  "survey_count_other": "{{count, number}} Surveys",
+  "average_percent_of_coral": "Average % of coral",
+  "bleaching_severity_axis": "Bleaching severity",
+  "bleaching_severity_legend": "Bleaching severity:",
+  "year": "Year",
+  "colony_count_one": "{{count, number}} colony",
+  "colony_count_other": "{{count, number}} colonies",
+  "quadrat_count_one": "{{count, number}} quadrat",
+  "quadrat_count_other": "{{count, number}} quadrats",
   "habitat_complexity": "Habitat Complexity",
   "trophic_group": "Trophic Group",
   "benthic_cover_percentage": "Benthic Cover (%)",
