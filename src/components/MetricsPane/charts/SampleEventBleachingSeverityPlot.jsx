@@ -125,9 +125,7 @@ export const SampleEventBleachingSeverityPlot = ({ coloniesBleachedData }) => {
     <ChartWrapper>
       <TitlesWrapper>
         <div style={{ display: 'flex', alignItems: 'center' }}>
-          <MetricCardH3>
-            {t('bleaching_severity_type', { type: t('method_label.bleaching_survey') })}
-          </MetricCardH3>
+          <MetricCardH3>{t('bleaching_severity_type', { type: t('bleaching') })}</MetricCardH3>
           <BleachingInfoTooltip text={t('bleaching_info.bleaching_survey')} />
         </div>
         {isBleachingSeverityDataAvailable && (
