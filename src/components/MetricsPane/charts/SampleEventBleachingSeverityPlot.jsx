@@ -129,7 +129,9 @@ export const SampleEventBleachingSeverityPlot = ({ coloniesBleachedData }) => {
           <BleachingInfoTooltip text={t('bleaching_info.bleaching_survey')} />
         </div>
         {isBleachingSeverityDataAvailable && (
-          <ChartSubtitle>{t('colony_count', { count: totalColonies })}</ChartSubtitle>
+          <ChartSubtitle>
+            {`${t('colony_count', { count: totalColonies })} - ${t('sample_unit', { count: sampleUnitCount })}`}
+          </ChartSubtitle>
         )}
       </TitlesWrapper>
       <HorizontalLine />
