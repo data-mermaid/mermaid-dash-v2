@@ -97,7 +97,7 @@ export const SampleEventFishBiomassPlot = ({ fishbeltData }) => {
       <TitlesWrapper>
         <MetricCardH3>{t('fish_biomass')}</MetricCardH3>
         {fishBiomassTropicGroupData && (
-          <ChartSubtitle>{`${t('sample_unit_other', { count: totalSampleUnits })}`}</ChartSubtitle>
+          <ChartSubtitle>{`${t('sample_unit', { count: totalSampleUnits })}`}</ChartSubtitle>
         )}
       </TitlesWrapper>
       <HorizontalLine />
