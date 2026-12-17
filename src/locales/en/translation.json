@@ -61,7 +61,7 @@
   "benthic_percent_cover_type": "Benthic cover ({{type}})",
   "bleaching": "bleaching",
   "bleaching_severity": "Bleaching severity",
-  "bleaching_severity_type": "Bleaching Severity ({{type}})",
+  "bleaching_severity_type": "Bleaching severity ({{type}})",
   "bleaching_severity_information": "Bleaching severity information",
   "bleaching_status": {
     "normal": "Normal",
