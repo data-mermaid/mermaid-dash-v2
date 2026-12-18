@@ -5,6 +5,7 @@ import { ChartSubtitle, ChartWrapper, HorizontalLine, TitlesWrapper } from './Ch
 import { MetricCardH3 } from '../MetricsPane.styles'
 import plotlyChartTheme from '../../../styles/plotlyChartTheme'
 import { PrivateChartView } from './PrivateChartView'
+import { BleachingInfoTooltip } from './BleachingInfoTooltip'
 import { useTranslation } from 'react-i18next'
 
 const chartTheme = plotlyChartTheme
@@ -34,7 +35,9 @@ export const SampleEventBleachingSeverityPlot = ({ coloniesBleachedData }) => {
     countTotalAvg,
   ].every((value) => value !== null && value !== undefined)
 
-  const totalSampleUnits = isBleachingSeverityDataAvailable ? countTotalAvg * sampleUnitCount : 0
+  const totalColonies = isBleachingSeverityDataAvailable
+    ? Math.round(countTotalAvg * sampleUnitCount)
+    : 0
 
   const plotlyDataConfiguration = [
     {
@@ -57,33 +60,33 @@ export const SampleEventBleachingSeverityPlot = ({ coloniesBleachedData }) => {
       x: [1],
       y: [percent20 ?? 0],
       type: 'bar',
-      name: `${t('chart_category.percent_bleached', { percent: '0-20%' })} (${(percent20 ?? 0).toFixed(1)}%)`,
+      name: `${t('chart_category.percent_bleached', { percent: '0-20' })} (${(percent20 ?? 0).toFixed(1)}%)`,
       marker: { color: bleachingColor['0-20%'] },
-      hovertemplate: `${t('chart_category.percent_bleached', { percent: '0-20%' })}<br>%{y:.1f}${t('percent_of_colonies')}<extra></extra>`,
+      hovertemplate: `${t('chart_category.percent_bleached', { percent: '0-20' })}<br>%{y:.1f}${t('percent_of_colonies')}<extra></extra>`,
     },
     {
       x: [1],
       y: [percent50 ?? 0],
       type: 'bar',
-      name: `${t('chart_category.percent_bleached', { percent: '20-50%' })} (${(percent50 ?? 0).toFixed(1)}%)`,
+      name: `${t('chart_category.percent_bleached', { percent: '20-50' })} (${(percent50 ?? 0).toFixed(1)}%)`,
       marker: { color: bleachingColor['20-50%'] },
-      hovertemplate: `${t('chart_category.percent_bleached', { percent: '20-50%' })}<br>%{y:.1f}${t('percent_of_colonies')}<extra></extra>`,
+      hovertemplate: `${t('chart_category.percent_bleached', { percent: '20-50' })}<br>%{y:.1f}${t('percent_of_colonies')}<extra></extra>`,
     },
     {
       x: [1],
       y: [percent80 ?? 0],
       type: 'bar',
-      name: `${t('chart_category.percent_bleached', { percent: '50-80%' })} (${(percent80 ?? 0).toFixed(1)}%)`,
+      name: `${t('chart_category.percent_bleached', { percent: '50-80' })} (${(percent80 ?? 0).toFixed(1)}%)`,
       marker: { color: bleachingColor['50-80%'] },
-      hovertemplate: `${t('chart_category.percent_bleached', { percent: '50-80%' })}<br>%{y:.1f}${t('percent_of_colonies')}<extra></extra>`,
+      hovertemplate: `${t('chart_category.percent_bleached', { percent: '50-80' })}<br>%{y:.1f}${t('percent_of_colonies')}<extra></extra>`,
     },
     {
       x: [1],
       y: [percent100 ?? 0],
       type: 'bar',
-      name: `${t('chart_category.percent_bleached', { percent: '80-100%' })} (${(percent100 ?? 0).toFixed(1)}%)`,
+      name: `${t('chart_category.percent_bleached', { percent: '80-100' })} (${(percent100 ?? 0).toFixed(1)}%)`,
       marker: { color: bleachingColor['80-100%'] },
-      hovertemplate: `${t('chart_category.percent_bleached', { percent: '80-100%' })}<br>%{y:.1f}${t('percent_of_colonies')}<extra></extra>`,
+      hovertemplate: `${t('chart_category.percent_bleached', { percent: '80-100' })}<br>%{y:.1f}${t('percent_of_colonies')}<extra></extra>`,
     },
     {
       x: [1],
@@ -121,9 +124,14 @@ export const SampleEventBleachingSeverityPlot = ({ coloniesBleachedData }) => {
   return (
     <ChartWrapper>
       <TitlesWrapper>
-        <MetricCardH3>{t('bleaching_severity')}</MetricCardH3>
+        <div style={{ display: 'flex', alignItems: 'center' }}>
+          <MetricCardH3>{t('bleaching_severity_type', { type: t('bleaching') })}</MetricCardH3>
+          <BleachingInfoTooltip text={t('bleaching_info.bleaching_survey')} />
+        </div>
         {isBleachingSeverityDataAvailable && (
-          <ChartSubtitle>{`${t('sample_unit_other', { count: totalSampleUnits })}`}</ChartSubtitle>
+          <ChartSubtitle>
+            {`${t('colony_count', { count: totalColonies })} - ${t('sample_unit', { count: sampleUnitCount })}`}
+          </ChartSubtitle>
         )}
       </TitlesWrapper>
       <HorizontalLine />

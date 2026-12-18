@@ -137,7 +137,7 @@ export const SampleEventHabitatComplexityPlot = ({ habitatComplexityData }) => {
       <TitlesWrapper>
         <MetricCardH3>{t('habitat_complexity')}</MetricCardH3>
         {habitatComplexityScore && (
-          <ChartSubtitle>{`${t('sample_unit_other', { count: totalSampleUnits })}`}</ChartSubtitle>
+          <ChartSubtitle>{`${t('sample_unit', { count: totalSampleUnits })}`}</ChartSubtitle>
         )}
       </TitlesWrapper>
       <HorizontalLine />

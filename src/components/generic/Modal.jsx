@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types'
 import { useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import styled, { css } from 'styled-components'
 import { IconClose } from '../../assets/icons'
 import theme from '../../styles/theme'
@@ -25,7 +26,10 @@ const StyledDialog = styled.div`
   width: ${(props) => props.$modalCustomWidth || 'auto'};
   max-width: 110rem;
   background: ${theme.color.tableRowEven};
-  ${(props) => props.$modalCustomHeight && `height: ${props.$modalCustomHeight};`}
+  ${(props) =>
+    props.$modalCustomHeight
+      ? `height: ${props.$modalCustomHeight};`
+      : `max-height: calc(100dvh - 2 * ${theme.spacing.medium});`}
   display: flex;
   flex-direction: column;
   ${mediaQueryPhoneOnly(css`
@@ -66,6 +70,7 @@ const ModalContent = styled.div`
   padding: ${theme.spacing.medium};
   padding-top: 0;
   flex-grow: 1;
+  min-height: 0;
   ${mediaQueryPhoneOnly(css`
     padding: 0rem 1rem 1rem 1rem;
   `)}
@@ -160,7 +165,8 @@ const Modal = ({
   }, [onDismiss, hideCloseIcon])
 
   return (
-    isOpen && (
+    isOpen &&
+    createPortal(
       <StyledDialogOverlay aria-label={`${title} Modal`}>
         <StyledDialog
           role="dialog"
@@ -185,7 +191,8 @@ const Modal = ({
           </ModalContent>
           <ModalFooter>{footerContent}</ModalFooter>
         </StyledDialog>
-      </StyledDialogOverlay>
+      </StyledDialogOverlay>,
+      document.body,
     )
   )
 }

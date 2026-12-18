@@ -1,220 +1,124 @@
-import { useContext } from 'react'
+import { useContext, useState } from 'react'
+import PropTypes from 'prop-types'
+import { useTranslation } from 'react-i18next'
 import Plot from 'react-plotly.js'
 
-import { ChartSubtitle, ChartWrapper, HorizontalLine, TitlesWrapper } from './Charts.styles'
+import { ChartSubtitle } from './Charts.styles'
 import { FilterProjectsContext } from '../../../context/FilterProjectsContext'
 import { MetricCardH3 } from '../MetricsPane.styles'
 import plotlyChartTheme from '../../../styles/plotlyChartTheme'
 import { PrivateChartView } from './PrivateChartView'
-import { NoDataChartView } from './NoDataChartView'
-import { pluralizeWord, pluralizeWordWithCount } from '../../../helperFunctions/pluralize'
+import { NoCoralTypeView } from './NoCoralTypeView'
+import BleachingInfoModal from './BleachingInfoModal'
+import { IconHelpCircle } from '../../../assets/icons'
+import { IconButton } from '../../generic'
+import { MuiTooltip } from '../../generic/MuiTooltip'
+import theme from '../../../styles/theme'
+import { BleachingCard } from './BleachingCard'
+import { CoralTypeSelect } from './CoralTypeSelect'
+import {
+  BLEACHING_STATUSES,
+  CORAL_TYPES,
+  SUMMARY_PERCENT_FORMAT,
+  averageSurveyShares,
+  buildHoverSources,
+  getSurveyEntries,
+  showsBleachingPrivateView,
+} from '../../../helperFunctions/bleachingHelpers'
 
-const bleachingColor = plotlyChartTheme.chartCategoryType.bleachingColorMap
-
-export const AggregateBleaching = () => {
+export const AggregateBleaching = ({ coralType, onCoralTypeChange }) => {
   const { filteredSurveys, omittedMethodDataSharingFilters } = useContext(FilterProjectsContext)
-  const privateBleachingToggleOn =
-    !omittedMethodDataSharingFilters.includes('cb_3') &&
-    omittedMethodDataSharingFilters.includes('cb_2') &&
-    omittedMethodDataSharingFilters.includes('cb_1')
+  const { t } = useTranslation()
+  const [isModalOpen, setIsModalOpen] = useState(false)
 
-  const initialColoniesBleachedSummarizedBySeverity = {
-    numColoniesTotal: 0,
-    totalColoniesNormal: 0,
-    totalColoniesPale: 0,
-    totalColonies0to20: 0,
-    totalColonies20to50: 0,
-    totalColonies50to80: 0,
-    totalColonies80to100: 0,
-    totalColoniesDead: 0,
-  }
-  const coloniesBleachedSummarizedBySeverity = filteredSurveys
-    .filter((record) => !!record.protocols?.colonies_bleached)
-    .reduce((accumulator, record) => {
-      const {
-        count_total_avg,
-        percent_100_avg,
-        percent_20_avg,
-        percent_50_avg,
-        percent_80_avg,
-        percent_dead_avg,
-        percent_normal_avg,
-        percent_pale_avg,
-        sample_unit_count,
-      } = record.protocols.colonies_bleached
-      const numColoniesTotalForRecord = count_total_avg * sample_unit_count
+  const isPrivate = showsBleachingPrivateView(filteredSurveys, omittedMethodDataSharingFilters)
+  const entries = getSurveyEntries(filteredSurveys, omittedMethodDataSharingFilters, coralType)
+  const shares = entries.length > 0 ? averageSurveyShares(entries) : undefined
+  const hoverSources = entries.length > 0 ? buildHoverSources(t, entries) : ''
 
-      if (isNaN(numColoniesTotalForRecord)) {
-        return accumulator
-      }
+  const plotlyDataConfiguration = BLEACHING_STATUSES.map(({ key, labelKey, color }) => {
+    const label = t(labelKey)
 
-      const totalColoniesNormal =
-        (numColoniesTotalForRecord * percent_normal_avg) / 100 +
-        (accumulator.totalColoniesNormal ?? 0)
-      const totalColoniesPale =
-        (numColoniesTotalForRecord * percent_pale_avg) / 100 + (accumulator.totalColoniesPale ?? 0)
-      const totalColonies0to20 =
-        (numColoniesTotalForRecord * percent_20_avg) / 100 + (accumulator.totalColonies0to20 ?? 0)
-      const totalColonies20to50 =
-        (numColoniesTotalForRecord * percent_50_avg) / 100 + (accumulator.totalColonies20to50 ?? 0)
-      const totalColonies50to80 =
-        (numColoniesTotalForRecord * percent_80_avg) / 100 + (accumulator.totalColonies50to80 ?? 0)
-      const totalColonies80to100 =
-        (numColoniesTotalForRecord * percent_100_avg) / 100 +
-        (accumulator.totalColonies80to100 ?? 0)
-      const totalColoniesDead =
-        (numColoniesTotalForRecord * percent_dead_avg) / 100 + (accumulator.totalColoniesDead ?? 0)
-
-      return {
-        numColoniesTotal: numColoniesTotalForRecord + accumulator.numColoniesTotal,
-        totalColoniesNormal,
-        totalColoniesPale,
-        totalColonies0to20,
-        totalColonies20to50,
-        totalColonies50to80,
-        totalColonies80to100,
-        totalColoniesDead,
-      }
-    }, initialColoniesBleachedSummarizedBySeverity)
-
-  const {
-    numColoniesTotal,
-    totalColoniesPale,
-    totalColonies0to20,
-    totalColonies20to50,
-    totalColonies50to80,
-    totalColonies80to100,
-    totalColoniesDead,
-    totalColoniesNormal,
-  } = coloniesBleachedSummarizedBySeverity
-
-  const plotlyDataConfiguration = [
-    {
-      y: [totalColoniesNormal],
-      x: ['Normal'],
+    return {
+      x: [label.replaceAll(' ', '<br>')],
+      y: [shares?.[key] ?? 0],
       type: 'bar',
-      name: 'Normal',
-      marker: { color: bleachingColor.Normal },
-      xbins: {
-        size: 100,
-      },
-      hovertemplate: `Bleaching severity: %{x}</b><br>%{y:,.0f} ${pluralizeWord(totalColoniesNormal, 'colony', 'colonies')}<extra></extra>`,
+      marker: { color },
+      texttemplate: `%{y:${SUMMARY_PERCENT_FORMAT}}%`,
+      textposition: 'outside',
+      cliponaxis: false,
+      hovertemplate: `${label}<br>%{y:${SUMMARY_PERCENT_FORMAT}}%<br>${hoverSources}<extra></extra>`,
       showlegend: false,
-    },
-    {
-      y: [totalColoniesPale],
-      x: ['Pale'],
-      type: 'bar',
-      name: 'Pale',
-      marker: { color: bleachingColor.Pale },
-      xbins: {
-        size: 100,
-      },
-      hovertemplate: `Bleaching severity: %{x}</b><br>%{y:,.0f} ${pluralizeWord(totalColoniesPale, 'colony', 'colonies')}<extra></extra>`,
-      showlegend: false,
-    },
-    {
-      y: [totalColonies0to20],
-      x: ['0-20%'],
-      type: 'bar',
-      name: '0-20%',
-      marker: { color: bleachingColor['0-20%'] },
-      xbins: {
-        size: 100,
-      },
-      hovertemplate: `Bleaching severity: %{x}</b><br>%{y:,.0f} ${pluralizeWord(totalColonies0to20, 'colony', 'colonies')}<extra></extra>`,
-      showlegend: false,
-    },
-    {
-      y: [totalColonies20to50],
-      x: ['20-50%'],
-      type: 'bar',
-      name: '20-50%',
-      marker: { color: bleachingColor['20-50%'] },
-      xbins: {
-        size: 100,
-      },
-      hovertemplate: `Bleaching severity: %{x}</b><br>%{y:,.0f} ${pluralizeWord(totalColonies20to50, 'colony', 'colonies')}<extra></extra>`,
-      showlegend: false,
-    },
-    {
-      y: [totalColonies50to80],
-      x: ['50-80%'],
-      type: 'bar',
-      name: '50-80%',
-      marker: { color: bleachingColor['50-80%'] },
-      xbins: {
-        size: 100,
-      },
-      hovertemplate: `Bleaching severity: %{x}</b><br>%{y:,.0f} ${pluralizeWord(totalColonies50to80, 'colony', 'colonies')}<extra></extra>`,
-      showlegend: false,
-    },
-    {
-      y: [totalColonies80to100],
-      x: ['80-100%'],
-      type: 'bar',
-      name: '80-100%',
-      marker: { color: bleachingColor['80-100%'] },
-      xbins: {
-        size: 100,
-      },
-      hovertemplate: `Bleaching severity: %{x}</b><br>%{y:,.0f} ${pluralizeWord(totalColonies80to100, 'colony', 'colonies')}<extra></extra>`,
-      showlegend: false,
-    },
-    {
-      y: [totalColoniesDead],
-      x: ['Dead'],
-      type: 'bar',
-      name: 'Dead',
-      marker: { color: bleachingColor.Dead },
-      xbins: {
-        size: 100,
-      },
-      hovertemplate: `Bleaching severity: %{x}</b><br>%{y:,.0f} ${pluralizeWord(totalColoniesDead, 'colony', 'colonies')}<extra></extra>`,
-      showlegend: false,
-    },
-  ]
+    }
+  })
 
   const plotlyLayoutConfiguration = {
     ...plotlyChartTheme.layout,
-    margin: { ...plotlyChartTheme.layout.margin, b: 60 },
+    margin: { ...plotlyChartTheme.layout.margin, b: 75 },
     xaxis: {
       ...plotlyChartTheme.layout.xaxis,
-      title: {
-        ...plotlyChartTheme.layout.xaxis.title,
-        text: 'Bleaching severity',
-      },
+      tickangle: 0,
+      title: { ...plotlyChartTheme.layout.xaxis.title, text: t('bleaching_severity_axis') },
     },
     yaxis: {
       ...plotlyChartTheme.layout.yaxis,
-      title: {
-        ...plotlyChartTheme.layout.yaxis.title,
-        text: 'Number of coral colonies',
-      },
+      range: [0, 100],
+      title: { ...plotlyChartTheme.layout.yaxis.title, text: t('average_percent_of_coral') },
     },
   }
 
   return (
-    <ChartWrapper>
-      <TitlesWrapper>
-        <MetricCardH3>Bleaching Severity</MetricCardH3>
-        {!privateBleachingToggleOn && (
-          <ChartSubtitle>{`${pluralizeWordWithCount(numColoniesTotal ?? 0, 'Colony', 'Colonies')}`}</ChartSubtitle>
+    <>
+      <BleachingCard
+        titles={
+          <>
+            <MetricCardH3>
+              {t('bleaching_severity')}
+              <MuiTooltip
+                title={t('more_info_references')}
+                bgColor={`${theme.color.primaryColor}`}
+                tooltipTextColor={`${theme.color.white}`}
+              >
+                <IconButton
+                  type="button"
+                  aria-label={t('bleaching_severity_information')}
+                  onClick={() => setIsModalOpen(true)}
+                >
+                  <IconHelpCircle />
+                </IconButton>
+              </MuiTooltip>
+            </MetricCardH3>
+            {!isPrivate && entries.length > 0 && (
+              <ChartSubtitle>{t('survey_count', { count: entries.length })}</ChartSubtitle>
+            )}
+          </>
+        }
+        controls={
+          isPrivate ? null : <CoralTypeSelect value={coralType} onChange={onCoralTypeChange} />
+        }
+      >
+        {isPrivate ? (
+          <PrivateChartView />
+        ) : shares ? (
+          <Plot
+            data={plotlyDataConfiguration}
+            layout={plotlyLayoutConfiguration}
+            config={plotlyChartTheme.config}
+            style={{ width: '100%', height: '100%' }}
+          />
+        ) : (
+          <NoCoralTypeView coralType={coralType} scope="summary" />
         )}
-      </TitlesWrapper>
-      <HorizontalLine />
-      {privateBleachingToggleOn ? (
-        <PrivateChartView />
-      ) : numColoniesTotal > 0 ? (
-        <Plot
-          data={plotlyDataConfiguration}
-          layout={plotlyLayoutConfiguration}
-          config={plotlyChartTheme.config}
-          style={{ width: '100%', height: '100%' }}
-        />
-      ) : (
-        <NoDataChartView />
-      )}
-    </ChartWrapper>
+      </BleachingCard>
+      <BleachingInfoModal
+        isModalOpen={isModalOpen}
+        handleCloseModal={() => setIsModalOpen(false)}
+      />
+    </>
   )
+}
+
+AggregateBleaching.propTypes = {
+  coralType: PropTypes.oneOf(CORAL_TYPES.map(({ value }) => value)).isRequired,
+  onCoralTypeChange: PropTypes.func.isRequired,
 }
