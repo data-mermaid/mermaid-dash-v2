@@ -63,7 +63,7 @@ export const SampleEventBenthicPlot = ({ benthicType, benthicData }) => {
       <TitlesWrapper>
         <MetricCardH3>{t('benthic_percent_cover_type', { type: benthicType })}</MetricCardH3>
         {benthicPercentageData && (
-          <ChartSubtitle>{`${t('sample_unit_other', { count: totalSampleUnits })}`}</ChartSubtitle>
+          <ChartSubtitle>{`${t('sample_unit', { count: totalSampleUnits })}`}</ChartSubtitle>
         )}
       </TitlesWrapper>
       <HorizontalLine />
