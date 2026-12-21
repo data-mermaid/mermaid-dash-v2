@@ -76,7 +76,7 @@ export const SampleEventBenthicBleachingSeverityPlot = ({ benthicType, benthicDa
           </div>
           {figures && (
             <ChartSubtitle>
-              {t(isLit ? 'cm_count' : 'point_count', { count: amount })}
+              {`${t(isLit ? 'cm_count' : 'point_count', { count: amount })} - ${t('sample_unit', { count: benthicData.bleaching_sample_unit_count })}`}
             </ChartSubtitle>
           )}
         </>

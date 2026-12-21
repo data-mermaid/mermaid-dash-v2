@@ -79,7 +79,9 @@ export const SampleEventBleachingPlot = ({ bleachingData }) => {
       <TitlesWrapper>
         <MetricCardH3>{t('benthic_percent_cover_type', { type: t('bleaching') })}</MetricCardH3>
         {isBleachingDataAvailable && (
-          <ChartSubtitle>{t('quadrat_count', { count: totalQuadrats })}</ChartSubtitle>
+          <ChartSubtitle>
+            {`${t('quadrat_count', { count: totalQuadrats })} - ${t('sample_unit', { count: sampleUnitCount })}`}
+          </ChartSubtitle>
         )}
       </TitlesWrapper>
       <HorizontalLine />
