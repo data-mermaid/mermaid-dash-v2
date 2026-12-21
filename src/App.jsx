@@ -5,7 +5,7 @@ import { Auth0Provider } from '@auth0/auth0-react'
 import { createTheme, ThemeProvider } from '@mui/material/styles'
 import { LocalizationProvider } from '@mui/x-date-pickers'
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
-import { MapProvider } from 'react-map-gl'
+import { MapProvider } from 'react-map-gl/maplibre'
 
 import { FilterProjectsProvider } from './context/FilterProjectsContext'
 
