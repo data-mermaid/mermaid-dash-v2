@@ -3,8 +3,8 @@
   "transect_other": "transects",
   "project_one": "project",
   "project_other": "projects",
-  "sample_unit_one": "{{count}} sample unit",
-  "sample_unit_other": "{{count}} sample units",
+  "sample_unit_one": "{{count, number}} sample unit",
+  "sample_unit_other": "{{count, number}} sample units",
   "project_with_data_count_one": "{{count}} Project with data",
   "project_with_data_count_other": "{{count}} Projects with data",
   "project_without_data_count_one": "{{count}} Project without data",
@@ -105,8 +105,8 @@
     "lit": "LIT",
     "bleaching_survey": "Bleaching survey"
   },
-  "from_surveys_one": "From {{count, number}} survey:",
-  "from_surveys_other": "From {{count, number}} surveys:",
+  "from_surveys_one": "<b>Total</b> coral assessed in {{count, number}} survey:",
+  "from_surveys_other": "<b>Total</b> coral assessed in {{count, number}} surveys:",
   "bleaching_summary_info": {
     "paragraph_1": "This chart shows the distribution of coral bleaching severity across the surveys in view, using five bleaching categories based on NOAA U.S. Coral Reef Task Force Standard Operating Procedure for coral bleaching monitoring: Normal, Pale, Partially bleached, Fully bleached, and Recently dead (bleaching). Selecting Total coral from the dropdown combines hard and soft corals.",
     "paragraph_2": "Bleaching data are derived from Benthic PIT, Benthic LIT, and Bleaching surveys. Bleaching percentages are calculated independently for each method within a survey. Where multiple methods are used, their percentages are averaged with equal weighting. The resulting survey-level percentages are then averaged across all surveys in view.",
