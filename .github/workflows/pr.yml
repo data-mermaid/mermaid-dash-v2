@@ -97,6 +97,8 @@ jobs:
         env:
           CDK_DEFAULT_ACCOUNT: ${{ secrets.CDK_DEFAULT_ACCOUNT}}
           CDK_DEFAULT_REGION: ${{ secrets.CDK_DEFAULT_REGION }}
+          # The CDK CLI overrides CDK_DEFAULT_REGION with AWS_REGION, or with the runner's own AWS region if unset.
+          AWS_REGION: ${{ secrets.CDK_DEFAULT_REGION }}
         # cdk-nag v3 runs as a CDK policy validation plugin: every unacknowledged finding
         # (error or warning) fails `cdk synth` and is listed in cdk.out/validation-report.json.
         # Only plugins that concluded "failure" count: CDK's built-in CloudFormation Validate
