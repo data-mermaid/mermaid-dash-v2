@@ -270,8 +270,8 @@ export const FilterProjectsProvider = ({ children }) => {
       const fallbackSampleDateAfter = new Date('1970-01-01')
       const fallbackSampleDateBefore = new Date(Date.now())
 
-      return projectData.results
-        ?.filter((project) => {
+      return (projectData.results ?? [])
+        .filter((project) => {
           // Filter by selected countries
           const matchesSelectedCountries =
             selectedCountries.length === 0 ||
@@ -466,7 +466,7 @@ export const FilterProjectsProvider = ({ children }) => {
   const projectsSelectOnOpen = () => {
     const filteredProjects = applyFilterToProjects(selectedCountries, selectedOrganizations, [])
     const filteredProjectNames = filteredProjects.map(({ project_name }) => project_name)
-    const remainingProjectNames = projectData.results
+    const remainingProjectNames = (projectData.results ?? [])
       .filter(({ project_name }) => !filteredProjectNames.includes(project_name))
       .map(({ project_name }) => project_name)
     setDisplayedProjectNames(filteredProjectNames)
